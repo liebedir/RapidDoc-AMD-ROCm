@@ -1,4 +1,6 @@
-# RapidDoc – 高速文档解析系统
+# RapidDoc – 高速文档解析系统 - Support AMD GPU
+
+**Add AMD GPU Hardware support. Use onnxruntime-rocm.**
 
 ## 😺 项目介绍
 
@@ -10,7 +12,6 @@
 
 **KittyDoc 已经成为 RapidAI开源家族成员**
 
-Add AMD Hardware support. Use onnxruntime-rocm.
 
 
 ---
@@ -24,7 +25,7 @@ Add AMD Hardware support. Use onnxruntime-rocm.
 
 - **OCR 识别**
   - 使用 [RapidOCR](https://github.com/RapidAI/RapidOCR) 支持多种推理引擎
-  - CPU 下默认使用 OpenVINO，GPU 下默认使用 torch
+  - GPU 下默认使用 torch
   
 - **版面识别**
   - 模型使用 `PP-DocLayout` 系列 ONNX 模型（plus-L、L、M、S）
@@ -56,35 +57,26 @@ Add AMD Hardware support. Use onnxruntime-rocm.
 
 ## 🛠️ 安装RapidDoc
 
-#### 使用pip安装
-```bash
-pip install rapid-doc -i https://mirrors.aliyun.com/pypi/simple
-```
 
 #### 通过源码安装
 ```bash
 # 克隆仓库
-git clone https://github.com/RapidAI/RapidDoc.git
-cd RapidDoc
+git clone https://github.com/liebedir/RapidDoc-AMD-ROCm
+cd RapidDoc-AMD-ROCm
 
 # 安装依赖
 pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
+
 ```
 #### 使用gpu推理
 ```bash
-# 在安装完 rapid_doc 之后，卸载 cpu 版的 onnxruntime
-pip uninstall onnxruntime
-# 这里一定要确定onnxruntime-gpu与GPU对应
-# 可参见https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements
-pip install onnxruntime-gpu
+# install torch 这里要确定与ROCm version对应 
+pip3 install torch torchvision --index-url https://download.pytorch.org/whl/rocm6.4
+# 这里一定要确定onnxruntime-gpu与ROCm version对应 
+pip3 install onnxruntime-rocm -f https://repo.radeon.com/rocm/manylinux/rocm-rel-6.4.2
 ```
-```python
-# 在 Python 中指定 GPU（必须在导入 rapid_doc 之前设置）
-import os
-# 使用默认 GPU（cuda:0）
-os.environ['MINERU_DEVICE_MODE'] = "cuda"
-# 或指定 GPU 编号，例如使用第二块 GPU（cuda:1）
-os.environ['MINERU_DEVICE_MODE'] = "cuda:1"
+```bash
+python demo.py
 ```
 
 #### 使用docker部署RapidDoc
