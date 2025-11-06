@@ -10,6 +10,9 @@
 
 **KittyDoc 已经成为 RapidAI开源家族成员**
 
+Add AMD Hardware support. Use onnxruntime-rocm.
+
+
 ---
 
 > ✨如果该项目对您有帮助，您的star是我不断优化的动力！！！
@@ -107,6 +110,16 @@ RapidDoc提供了便捷的docker部署方式，这有助于快速搭建环境并
 
 ---
 
+
+## Results
+<div style="text-align: center">
+  <image src = "./docs/res1.png">
+</div>
+<div style="text-align: center">
+  <image src = "./docs/res2.png">
+</div>
+
+
 ## 📌 TODO
 
 - [x] 表格非OCR文本提取
@@ -126,6 +139,7 @@ RapidDoc提供了便捷的docker部署方式，这有助于快速搭建环境并
 - [MinerU](https://github.com/opendatalab/MinerU)
 - [PaddleOCR & PP-StructureV3](https://github.com/PaddlePaddle/PaddleOCR)
 - [RapidOCR](https://github.com/RapidAI/RapidOCR)
+- [RapidAI/RapidDoc](https://github.com/RapidAI/RapidDoc)
 
 ## ⚖️ 开源许可
 

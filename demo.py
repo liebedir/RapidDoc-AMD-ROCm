@@ -233,7 +233,7 @@ if __name__ == '__main__':
 
     doc_path_list = [
         # "D:\\file\\text-pdf\\示例1-论文模板.pdf",
-        "D:\\file\\text-pdf\\比亚迪财报.pdf",
+        "./COM-HPC-AM5+Client模块+产品规格书_V1.0.pdf",
         # "D:\\file\\text-pdf\\GBT3620.1-2016.pdf",
         # r'C:\ocr\img\table\3766ae2b506b8f345fcc9eee39b31ac8.png'
         # r'D:\file\text-pdf\img\文字文稿123.pdf',
@@ -242,7 +242,7 @@ if __name__ == '__main__':
         # "D:\\file\\text-pdf\\示例7-研究报告.pdf",
         # r'C:\ocr\img\table\ceshi.pdf',
         # "tests/0a471d47-e428-4e5a-b849-a8aedfe399a0.png",
-        "D:\\file\\text-pdf\\demo1.pdf",
+        # "D:\\file\\text-pdf\\demo1.pdf",
         # "C:\ocr\img\pageddd_5.png",
         # "C:\ocr\img\pages_50_02.png",
         # "C:\ocr\img\pages_50_04.png",

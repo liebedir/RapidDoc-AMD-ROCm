@@ -13,6 +13,15 @@ onnxruntime:
         cudnn_conv_algo_search: "EXHAUSTIVE"
         do_copy_in_default_stream: true
 
+    use_rocm: true
+
+
+    rocm_ep_cfg:
+        device_id: 0
+        arena_extend_strategy: "kNextPowerOfTwo"
+        tunable_op_enable: true
+        tunable_op_tuning_enable: true
+
     use_dml: false
     dm_ep_cfg: null
 

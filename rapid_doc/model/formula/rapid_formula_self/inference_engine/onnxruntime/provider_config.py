@@ -13,6 +13,7 @@ class EP(Enum):
     CUDA_EP = "CUDAExecutionProvider"
     DIRECTML_EP = "DmlExecutionProvider"
     CANN_EP = "CANNExecutionProvider"
+    ROCM_EP = "ROCMExecutionProvider"
 
 
 class ProviderConfig:
@@ -23,6 +24,7 @@ class ProviderConfig:
         self.default_provider = self.had_providers[0]
 
         self.cfg_use_cuda = engine_cfg.get("use_cuda", False)
+        self.cfg_use_rocm = engine_cfg.get("use_rocm", False)
         self.cfg_use_dml = engine_cfg.get("use_dml", False)
         self.cfg_use_cann = engine_cfg.get("use_cann", False)
 
@@ -33,6 +35,9 @@ class ProviderConfig:
 
         if self.is_cuda_available():
             results.insert(0, (EP.CUDA_EP.value, self.cuda_ep_cfg()))
+
+        if self.is_rocm_available():
+            results.insert(0, (EP.ROCM_EP.value, self.rocm_ep_cfg()))
 
         if self.is_dml_available():
             self.logger.info(
@@ -46,8 +51,12 @@ class ProviderConfig:
 
         return results
 
+
     def cpu_ep_cfg(self) -> Dict[str, Any]:
         return dict(self.cfg.cpu_ep_cfg)
+    
+    def rocm_ep_cfg(self) -> Dict[str, Any]:
+        return dict(self.cfg.rocm_ep_cfg)
 
     def cuda_ep_cfg(self) -> Dict[str, Any]:
         return dict(self.cfg.cuda_ep_cfg)
@@ -71,6 +80,7 @@ class ProviderConfig:
 
         providers_to_check = {
             EP.CUDA_EP: self.is_cuda_available,
+            EP.ROCM_EP: self.is_rocm_available,
             EP.DIRECTML_EP: self.is_dml_available,
             EP.CANN_EP: self.is_cann_available,
         }
@@ -101,6 +111,27 @@ class ProviderConfig:
             "Note the onnxruntime-gpu version must match your cuda and cudnn version.",
             "You can refer this link: https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html",
             f"Third, ensure {CUDA_EP} is in available providers list. e.g. ['CUDAExecutionProvider', 'CPUExecutionProvider']",
+        ]
+        self.print_log(install_instructions)
+        return False
+    
+    def is_rocm_available(self) -> bool:
+        if not self.cfg_use_rocm:
+            return False
+
+        ROCM_EP = EP.ROCM_EP.value
+        if ROCM_EP in self.had_providers:
+            return True
+
+        self.logger.warning(
+            f"{ROCM_EP} is not in available providers ({self.had_providers}). Use {self.default_provider} inference by default."
+        )
+        install_instructions = [
+            f"If you want to use {ROCM_EP} acceleration, you must do:"
+            "(For reference only) If you want to use GPU acceleration, you must do:",
+            "First, uninstall all onnxruntime packages in current environment.",
+            "Second, install onnxruntime-rocm",
+            f"Third, ensure {ROCM_EP} is in available providers list. e.g. ['CUDAExecutionProvider', 'CPUExecutionProvider']",
         ]
         self.print_log(install_instructions)
         return False

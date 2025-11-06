@@ -7,6 +7,16 @@ onnxruntime:
         arena_extend_strategy: "kSameAsRequested"
 
     use_cuda: false
+
+    use_rocm: true
+    
+    rocm_ep_cfg:
+        device_id: 0
+        arena_extend_strategy: "kNextPowerOfTwo"
+        tunable_op_enable: true
+        tunable_op_tuning_enable: true
+
+
     cuda_ep_cfg:
         device_id: 0
         arena_extend_strategy: "kNextPowerOfTwo"
